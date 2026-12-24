@@ -32,7 +32,7 @@ You can find more detailed information about plugin on [GitHub](https://github.c
 
 == Donations ==
 
-[PayPal](https://paypal.me/gruz0)
+[Buy Me a Coffee](https://buymeacoffee.com/gruz0)
 
 == Changelog ==
 
