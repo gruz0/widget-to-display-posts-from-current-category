@@ -1,10 +1,8 @@
-version: '3'
 services:
   db:
     image: mariadb:10
     volumes:
-      - "./.data/db:/var/lib/mysql"
-    restart: always
+      - db:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: wordpress
       MYSQL_DATABASE: wordpress
@@ -12,17 +10,21 @@ services:
       MYSQL_PASSWORD: wordpress
 
   wordpress:
+    image: wordpress:latest
     depends_on:
-      - db
-    build:
-      context: .
-    links:
       - db
     ports:
       - "8000:80"
     volumes:
-      - ".:/var/www/html/wp-content/plugins/widget-to-display-posts-from-current-category/"
-    restart: always
+      - ".:/var/www/html/wp-content/plugins/widget-to-display-posts-from-current-category/:ro"
     environment:
       WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_LOG', true );
+
+volumes:
+  db:
