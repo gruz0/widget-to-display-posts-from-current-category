@@ -26,7 +26,7 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 	const POSTS_PER_PAGE    = 10;
 	const POST_TITLE_LENGTH = 30;
 
-	function __construct() {
+	public function __construct() {
 		parent::__construct(
 			'gruz0_posts_in_current_widget',
 			__( 'Current Category Posts', 'widget-to-show-posts-in-current-category' ),

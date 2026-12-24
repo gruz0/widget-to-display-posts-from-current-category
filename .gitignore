@@ -4,6 +4,6 @@
 .DS_Store
 Desktop.ini
 Thumbs.db
-wpcs
 svn
-phpcs
+vendor
+composer.lock
