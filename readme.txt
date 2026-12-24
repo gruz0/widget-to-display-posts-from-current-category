@@ -2,10 +2,12 @@
 Contributors: gruz0, rwky
 Tags: post, widget, category, related, same
 Requires at least: 4.6
-Tested up to: 5.2
-Stable tag: 0.2
+Tested up to: 7.2
+Stable tag: 0.3
 License: MIT
 License URI: https://github.com/gruz0/widget-to-display-posts-from-current-category/blob/master/LICENSE
+
+Displays posts from the current category in the sidebar.
 
 == Description ==
 
@@ -28,6 +30,19 @@ You can find more detailed information about plugin on [GitHub](https://github.c
 2. Category page widget
 3. Single post widget
 
-== Donations ===
+== Donations ==
 
 [PayPal](https://paypal.me/gruz0)
+
+== Changelog ==
+
+= 0.3 =
+* Tested with WordPress 7.2 and PHP 8.6
+* Fixed: long post titles could be cut in the middle of an HTML tag or a special character
+* Fixed: the page could show data of the wrong post after the widget
+* Fixed: PHP warnings for a widget without saved settings
+* Escape the widget title on single posts and the post titles in links
+* Updated the author link
+
+= 0.2 =
+* Previous release
