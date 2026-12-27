@@ -36,6 +36,9 @@ You can find more detailed information about plugin on [GitHub](https://github.c
 
 == Changelog ==
 
+= Unreleased =
+* Fixed: on category pages with subcategories, the widget now also lists posts filed only in the parent category. This can change which posts appear on existing sites.
+
 = 0.3 =
 * Tested with WordPress 7.2 and PHP 8.6
 * Fixed: long post titles could be cut in the middle of an HTML tag or a special character

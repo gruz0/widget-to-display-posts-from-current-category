@@ -42,19 +42,10 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 		$instance = wp_parse_args( $instance, self::get_defaults() );
 
 		if ( is_category() ) {
-			$title         = $instance['category_title'];
-			$subcategories = array();
-			$cat           = get_query_var( 'cat' );
-			$categories    = get_categories( 'child_of=' . $cat );
+			$title = $instance['category_title'];
 
-			if ( $categories ) {
-				foreach ( $categories as $category ) {
-					$subcategories[] = $category->term_id;
-				}
-			}
-
-			$categories = array_unique( $subcategories );
-			$categories = $categories ? implode( ',', $categories ) : $cat;
+			// WP_Query includes subcategories when given the parent category ID.
+			$categories = get_queried_object_id();
 		} else {
 			$title = apply_filters( 'widget_single_title', $instance['single_title'] );
 
