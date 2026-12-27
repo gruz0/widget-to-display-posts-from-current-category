@@ -33,7 +33,7 @@ Your theme needs a widget area. Block themes don't have one, so the **Widgets** 
 | Page | Posts in the list |
 | --- | --- |
 | Category page | Posts from this category |
-| Category page with subcategories | Posts from the subcategories only |
+| Category page with subcategories | Posts from this category and all its subcategories |
 | Single post | Posts from all categories of the post, including the post itself |
 | Any other page | The widget is hidden |
 
