@@ -86,6 +86,8 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 			}
 			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
+			$current_post_id = is_single() ? get_the_ID() : 0;
+
 			echo '<ul class="category-posts">';
 
 			// @todo: Add some style capability
@@ -98,7 +100,9 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 					? esc_html( self::trim_text( mb_substr( $plain_title, 0, $instance['length'] ) ) ) . '...'
 					: get_the_title();
 
-				echo '<li><a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( $plain_title ) . '">' . wp_kses_post( $short_title ) . '</a></li>';
+				$is_current = $current_post_id && get_the_ID() === $current_post_id;
+
+				echo '<li' . ( $is_current ? ' class="current-post"' : '' ) . '><a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( $plain_title ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . wp_kses_post( $short_title ) . '</a></li>';
 			}
 
 			// Give the page its own post back.

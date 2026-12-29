@@ -49,6 +49,8 @@ The plugin adds no styles, so the list looks like the rest of your theme. To sty
 }
 ```
 
+On a single post, the post being read gets a `current-post` class on its `<li>` and `aria-current="page"` on its link, so you can highlight it, for example with `.category-posts .current-post { font-weight: bold; }`. The plugin adds no style for it by default.
+
 To change the heading from code, use the `widget_title` filter, or `widget_single_title` for single posts only.
 
 ## Requirements
