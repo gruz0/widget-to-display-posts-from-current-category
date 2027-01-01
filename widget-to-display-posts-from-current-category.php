@@ -25,6 +25,7 @@ add_action( 'widgets_init', 'gruz0_subcategories_load_widget' );
 class Display_Posts_From_Current_Category extends WP_Widget {
 	const POSTS_PER_PAGE    = 10;
 	const POST_TITLE_LENGTH = 30;
+	const POST_ORDER        = 'oldest';
 
 	public function __construct() {
 		parent::__construct(
@@ -66,12 +67,12 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 		// WordPress escapes the title in this filter.
 		$title = apply_filters( 'widget_title', $title, $instance, $this->id_base );
 
-		// @todo: Make order of posts variable
 		// @todo: Display posts randomly
 		$the_query = new WP_Query(
 			array(
 				'cat'            => $categories,
-				'order'          => 'ASC',
+				'orderby'        => 'title' === $instance['post_order'] ? 'title' : 'date',
+				'order'          => 'newest' === $instance['post_order'] ? 'DESC' : 'ASC',
 				'posts_per_page' => $instance['posts_per_page'],
 			)
 		);
@@ -118,6 +119,7 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 			'single_title'   => __( 'More posts from this section', 'widget-to-show-posts-in-current-category' ),
 			'posts_per_page' => self::POSTS_PER_PAGE,
 			'length'         => self::POST_TITLE_LENGTH,
+			'post_order'     => self::POST_ORDER,
 		);
 	}
 
@@ -138,6 +140,18 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 		$this->render_field( 'single_title', __( 'Single post widget title', 'widget-to-show-posts-in-current-category' ), $instance['single_title'] );
 		$this->render_field( 'posts_per_page', __( 'Number of posts to display', 'widget-to-show-posts-in-current-category' ), absint( $instance['posts_per_page'] ), 2 );
 		$this->render_field( 'length', __( 'Post title length', 'widget-to-show-posts-in-current-category' ), absint( $instance['length'] ), 3 );
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'post_order' ) ); ?>"><?php esc_html_e( 'Post order', 'widget-to-show-posts-in-current-category' ); ?>:</label>
+			<select
+				class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'post_order' ) ); ?>"
+				name="<?php echo esc_attr( $this->get_field_name( 'post_order' ) ); ?>">
+				<option value="oldest" <?php selected( $instance['post_order'], 'oldest' ); ?>><?php esc_html_e( 'Oldest first', 'widget-to-show-posts-in-current-category' ); ?></option>
+				<option value="newest" <?php selected( $instance['post_order'], 'newest' ); ?>><?php esc_html_e( 'Newest first', 'widget-to-show-posts-in-current-category' ); ?></option>
+				<option value="title" <?php selected( $instance['post_order'], 'title' ); ?>><?php esc_html_e( 'By title', 'widget-to-show-posts-in-current-category' ); ?></option>
+			</select>
+		</p>
+		<?php
 	}
 
 	/**
@@ -164,6 +178,7 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 			array(
 				'category_title' => '',
 				'single_title'   => '',
+				'post_order'     => self::POST_ORDER,
 			)
 		);
 		$instance                   = array();
@@ -174,6 +189,7 @@ class Display_Posts_From_Current_Category extends WP_Widget {
 		$length                     = isset( $new_instance['length'] ) ? absint( $new_instance['length'] ) : 0;
 		$instance['posts_per_page'] = $posts_per_page ? $posts_per_page : self::POSTS_PER_PAGE;
 		$instance['length']         = $length ? $length : self::POST_TITLE_LENGTH;
+		$instance['post_order']     = in_array( $new_instance['post_order'], array( 'oldest', 'newest', 'title' ), true ) ? $new_instance['post_order'] : self::POST_ORDER;
 
 		return $instance;
 	}

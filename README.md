@@ -25,6 +25,7 @@ Your theme needs a widget area. Block themes don't have one, so the **Widgets** 
 | Single post widget title | The heading on single posts | More posts from this section |
 | Number of posts to display | How many posts to list | 10 |
 | Post title length | Longer titles are cut and end with "..." | 30 characters |
+| Post order | Oldest first, Newest first or By title | Oldest first |
 
 ![Widget settings](assets/screenshots/screenshot-1.png)
 
@@ -37,7 +38,7 @@ Your theme needs a widget area. Block themes don't have one, so the **Widgets** 
 | Single post | Posts from all categories of the post, including the post itself |
 | Any other page | The widget is hidden |
 
-The oldest posts come first.
+The widget sorts posts before applying the limit. For example, choose **Newest first** and set **Number of posts to display** to 5 to show the five most recent posts.
 
 ## Change how it looks
 
